@@ -484,6 +484,10 @@ const products=[
 ];
 const PAYMENT_DETAILS={Nagad:"YOUR_NAGAD_MERCHANT_OR_PAYMENT_NUMBER"};
 let cart=[];
+try {
+ cart=JSON.parse(localStorage.getItem("noorCart")||"[]");
+ if(!Array.isArray(cart))cart=[];
+} catch(error) { cart=[]; }
 const money=n=>"৳"+Number(n).toLocaleString("en-BD");
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderProducts(category="All"){
@@ -511,6 +515,8 @@ document.getElementById("products").addEventListener("click",e=>{
  button.textContent="ADDED";window.setTimeout(()=>{if(button.isConnected)button.textContent="ADD TO BAG";},1000);
 });
 function updateCart(){
+ cart=cart.filter(item=>products.some(product=>product.id===item.id)&&Number.isInteger(item.quantity)&&item.quantity>0);
+ try { localStorage.setItem("noorCart",JSON.stringify(cart)); } catch(error) {}
  const count=cart.reduce((sum,item)=>sum+item.quantity,0);
  document.getElementById("cartCount").textContent=count;
  const rows=cart.map((x,i)=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-line"><span>${safe(p.name)} × ${x.quantity}</span><span>${money(p.price*x.quantity)} <button type="button" data-remove="${i}" aria-label="Remove ${safe(p.name)}">×</button></span></div>`}).join("");
