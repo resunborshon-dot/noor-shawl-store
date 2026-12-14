@@ -498,12 +498,15 @@ const money=n=>"৳"+Number(n).toLocaleString("en-BD");
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderProducts(category="All"){
  const list=category==="All"?products:products.filter(p=>p.category===category);
- const grid=document.getElementById("products");\n if(!grid)return;\n grid.innerHTML=list.map(p=>`<article class="product"><img src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy"><div class="info"><h3>${safe(p.name)}</h3><p class="price">${money(p.price)}</p><button class="btn" type="button" data-add="${safe(p.id)}">ADD TO BAG</button><p class="added-note hidden" aria-live="polite">Added to your bag</p></div></article>`).join("");
+ const grid=document.getElementById("products");
+ if(!grid)return;
+ grid.innerHTML=list.map(p=>`<article class="product"><img src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy"><div class="info"><h3>${safe(p.name)}</h3><p class="price">${money(p.price)}</p><button class="btn" type="button" data-add="${safe(p.id)}">ADD TO BAG</button><p class="added-note hidden" aria-live="polite">Added to your bag</p></div></article>`).join("");
 }
 document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts(b.dataset.filter)}));
 
 // Use closest() so clicks on any nested button content are handled reliably.
-const productGridForCart=document.getElementById("products");\nif(productGridForCart)productGridForCart.addEventListener("click",e=>{
+const productGridForCart=document.getElementById("products");
+if(productGridForCart)productGridForCart.addEventListener("click",e=>{
  const button=e.target.closest("button[data-add]");
  if(!button)return;
  const id=button.getAttribute("data-add");
